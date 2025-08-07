@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Interaktif: Berpikir Komputasional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutral -->
+    <!-- Application Structure Plan: Aplikasi ini dirancang dengan struktur tematik untuk mengubah dokumen linear menjadi pengalaman eksplorasi interaktif. Strukturnya adalah: 1) Header & Pengantar untuk memberikan konteks. 2) Bagian "Empat Pilar Utama" dengan sistem kartu interaktif yang dapat diklik untuk menampilkan detail setiap pilar, memungkinkan pengguna fokus pada satu konsep pada satu waktu. 3) Bagian "Studi Kasus Interaktif" yang menggunakan komponen stepper vertikal untuk memvisualisasikan penerapan 4 pilar secara berurutan. Struktur ini dipilih untuk meningkatkan keterlibatan pengguna dan memfasilitasi pemahaman bertahap, yang lebih efektif daripada membaca teks panjang. -->
+    <!-- Visualization & Content Choices: 1. Empat Pilar CT -> Kartu Interaktif + Area Konten Dinamis (HTML/JS) -> Tujuan: Mengorganisir konten inti menjadi bagian-bagian yang dapat dikelola dan mencegah kelebihan informasi. 2. Studi Kasus Pensi -> Stepper Vertikal (HTML/JS) -> Tujuan: Menggambarkan proses sekuensial dengan jelas, menunjukkan bagaimana setiap pilar membangun solusi. 3. Konten Teks -> Kartu & Tipografi (HTML/Tailwind) -> Tujuan: Menyajikan definisi dan analogi dengan cara yang menarik secara visual dan mudah dibaca. Semua pilihan ini mendukung struktur aplikasi yang berpusat pada pengguna dan interaktif. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .pillar-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .pillar-card.active {
+            transform: translateY(-5px);
+            border-color: #4f46e5;
+            box-shadow: 0 10px 15px -3px rgb(79 70 229 / 0.2), 0 4px 6px -4px rgb(79 70 229 / 0.2);
+        }
+        .content-pane {
+            display: none;
+        }
+        .content-pane.active {
+            display: block;
+        }
+        .step.active .step-circle {
+            background-color: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+        .step.active .step-title {
+            color: #3730a3;
+            font-weight: 700;
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto px-4 py-8 md:px-8 md:py-12">
+
+        <header class="text-center mb-12 md:mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900">Materi Interaktif</h1>
+            <p class="text-2xl md:text-3xl font-semibold text-indigo-600 mt-2">Berpikir Komputasional</p>
+        </header>
+
+        <main>
+            <section id="intro" class="mb-12 md:mb-16">
+                <div class="max-w-3xl mx-auto bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Apa itu Berpikir Komputasional?</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Bayangkan Anda mendapatkan tugas yang sangat besar dan rumit. Awalnya mungkin terasa membingungkan. Berpikir Komputasional (Computational Thinking) adalah cara berpikir untuk memecahkan masalah kompleks tersebut secara sistematis dan logis, seperti cara kerja komputer. Ini bukan hanya untuk programmer, tetapi sebuah pola pikir terstruktur untuk menemukan solusi yang efektif dan efisien dalam kehidupan sehari-hari.
+                    </p>
+                </div>
+            </section>
+
+            <section id="pillars" class="mb-12 md:mb-16">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-800">Empat Pilar Utama</h2>
+                    <p class="max-w-2xl mx-auto mt-3 text-slate-600">Berpikir Komputasional ditopang oleh empat pilar utama. Klik setiap pilar di bawah ini untuk menjelajahi konsep, analogi, dan contohnya secara mendalam.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" id="pillar-selector">
+                    <div class="pillar-card bg-white p-6 rounded-xl border-2 border-transparent cursor-pointer" data-pillar="dekomposisi">
+                        <h3 class="text-xl font-bold text-indigo-700">Dekomposisi</h3>
+                        <p class="text-slate-500 mt-2">Memecah masalah besar menjadi bagian-bagian kecil.</p>
+                    </div>
+                    <div class="pillar-card bg-white p-6 rounded-xl border-2 border-transparent cursor-pointer" data-pillar="pola">
+                        <h3 class="text-xl font-bold text-teal-700">Pengenalan Pola</h3>
+                        <p class="text-slate-500 mt-2">Mencari kesamaan atau pola yang berulang.</p>
+                    </div>
+                    <div class="pillar-card bg-white p-6 rounded-xl border-2 border-transparent cursor-pointer" data-pillar="abstraksi">
+                        <h3 class="text-xl font-bold text-amber-700">Abstraksi</h3>
+                        <p class="text-slate-500 mt-2">Fokus pada yang penting, abaikan detail tidak relevan.</p>
+                    </div>
+                    <div class="pillar-card bg-white p-6 rounded-xl border-2 border-transparent cursor-pointer" data-pillar="algoritma">
+                        <h3 class="text-xl font-bold text-rose-700">Algoritma</h3>
+                        <p class="text-slate-500 mt-2">Membuat langkah-langkah solusi yang terurut.</p>
+                    </div>
+                </div>
+
+                <div id="pillar-content-area" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 min-h-[300px]">
+                    <div id="dekomposisi-content" class="content-pane">
+                        <h3 class="text-2xl font-bold text-indigo-700 mb-4">Dekomposisi (Decomposition)</h3>
+                        <p class="text-slate-600 mb-4">Proses memecah sebuah masalah atau sistem yang kompleks menjadi bagian-bagian yang lebih kecil dan lebih mudah dikelola.</p>
+                        <blockquote class="border-l-4 border-indigo-300 bg-indigo-50 p-4 rounded-r-lg text-indigo-800 italic mb-4"><strong>Analogi:</strong> Saat ingin merakit sepeda, Anda fokus pada setiap bagian kecilnya: rangka, roda, setang, dan lainnya. Ini membuat proses perakitan lebih mudah.</blockquote>
+                        <p class="font-semibold text-slate-700">Contoh: Membuat Nasi Goreng</p>
+                        <ul class="list-disc list-inside text-slate-600 mt-2">
+                            <li>Menyiapkan bahan & alat</li>
+                            <li>Memasak bumbu</li>
+                            <li>Mencampur nasi & bahan lain</li>
+                            <li>Menyajikan nasi goreng</li>
+                        </ul>
+                    </div>
+                    <div id="pola-content" class="content-pane">
+                        <h3 class="text-2xl font-bold text-teal-700 mb-4">Pengenalan Pola (Pattern Recognition)</h3>
+                        <p class="text-slate-600 mb-4">Kemampuan untuk mencari kesamaan atau pola yang berulang di antara bagian-bagian kecil untuk meningkatkan efisiensi.</p>
+                        <blockquote class="border-l-4 border-teal-300 bg-teal-50 p-4 rounded-r-lg text-teal-800 italic mb-4"><strong>Analogi:</strong> Anda tahu seekor hewan adalah kucing karena polanya: empat kaki, ekor, kumis. Pola ini membantu identifikasi cepat.</blockquote>
+                        <p class="font-semibold text-slate-700">Contoh: Membuat Berbagai Minuman</p>
+                        <p class="text-slate-600 mt-2">Proses membuat teh, kopi, atau es jeruk memiliki pola yang sama: siapkan gelas, masukkan bahan utama, tambah air, tambah pemanis, dan aduk.</p>
+                    </div>
+                    <div id="abstraksi-content" class="content-pane">
+                        <h3 class="text-2xl font-bold text-amber-700 mb-4">Abstraksi (Abstraction)</h3>
+                        <p class="text-slate-600 mb-4">Proses fokus pada informasi yang penting dan mengabaikan detail yang tidak relevan untuk menyederhanakan masalah.</p>
+                        <blockquote class="border-l-4 border-amber-300 bg-amber-50 p-4 rounded-r-lg text-amber-800 italic mb-4"><strong>Analogi:</strong> Saat mengemudi, Anda hanya perlu tahu cara menggunakan setir dan pedal. Anda tidak perlu tahu detail cara kerja mesinnya.</blockquote>
+                        <p class="font-semibold text-slate-700">Contoh: Mengirim Pesan WhatsApp</p>
+                        <p class="text-slate-600 mt-2">Kita hanya perlu tahu cara mengetik dan menekan kirim. Detail rumit tentang pengiriman data melalui internet diabstraksikan (disembunyikan).</p>
+                    </div>
+                    <div id="algoritma-content" class="content-pane">
+                        <h3 class="text-2xl font-bold text-rose-700 mb-4">Algoritma (Algorithms)</h3>
+                        <p class="text-slate-600 mb-4">Serangkaian langkah atau aturan yang jelas dan berurutan yang harus diikuti untuk menyelesaikan sebuah masalah.</p>
+                        <blockquote class="border-l-4 border-rose-300 bg-rose-50 p-4 rounded-r-lg text-rose-800 italic mb-4"><strong>Analogi:</strong> Resep masakan adalah algoritma yang sempurna. Jika urutan atau langkahnya salah, hasilnya bisa gagal.</blockquote>
+                        <p class="font-semibold text-slate-700">Contoh: Mengambil Uang di ATM</p>
+                        <ol class="list-decimal list-inside text-slate-600 mt-2">
+                            <li>Masukkan kartu ATM</li>
+                            <li>Masukkan PIN</li>
+                            <li>Pilih menu & jumlah uang</li>
+                            <li>Ambil uang dan kartu</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="case-study">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-slate-800">Studi Kasus Interaktif</h2>
+                    <p class="max-w-2xl mx-auto mt-3 text-slate-600">Lihat bagaimana keempat pilar ini bekerja sama untuk memecahkan masalah nyata: "Merencanakan Pentas Seni (Pensi) Sekolah". Klik setiap langkah untuk melihat detailnya.</p>
+                </div>
+
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex md:flex-col justify-between md:justify-start -ml-4 md:ml-0" id="step-selector">
+                        <div class="step p-4 cursor-pointer flex items-center gap-4" data-step="1">
+                            <div class="step-circle w-10 h-10 rounded-full border-2 border-slate-300 flex items-center justify-center font-bold transition">1</div>
+                            <h4 class="step-title text-lg font-semibold text-slate-600 transition">Dekomposisi</h4>
+                        </div>
+                        <div class="step p-4 cursor-pointer flex items-center gap-4" data-step="2">
+                            <div class="step-circle w-10 h-10 rounded-full border-2 border-slate-300 flex items-center justify-center font-bold transition">2</div>
+                            <h4 class="step-title text-lg font-semibold text-slate-600 transition">Pengenalan Pola</h4>
+                        </div>
+                        <div class="step p-4 cursor-pointer flex items-center gap-4" data-step="3">
+                            <div class="step-circle w-10 h-10 rounded-full border-2 border-slate-300 flex items-center justify-center font-bold transition">3</div>
+                            <h4 class="step-title text-lg font-semibold text-slate-600 transition">Abstraksi</h4>
+                        </div>
+                        <div class="step p-4 cursor-pointer flex items-center gap-4" data-step="4">
+                            <div class="step-circle w-10 h-10 rounded-full border-2 border-slate-300 flex items-center justify-center font-bold transition">4</div>
+                            <h4 class="step-title text-lg font-semibold text-slate-600 transition">Algoritma</h4>
+                        </div>
+                    </div>
+                    <div class="flex-1 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                        <div id="step-1-content" class="step-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Langkah 1: Dekomposisi - Memecah Masalah Pensi</h3>
+                            <p class="text-slate-600">Masalah besar "Pensi" dipecah menjadi tugas-tugas yang lebih kecil dan dapat dikelola, seperti:</p>
+                            <ul class="list-disc list-inside text-slate-600 mt-3 space-y-1">
+                                <li>Membentuk panitia</li>
+                                <li>Menentukan tema & tanggal</li>
+                                <li>Mencari pengisi acara & sponsor</li>
+                                <li>Membuat promosi</li>
+                                <li>Menyewa panggung & sound system</li>
+                                <li>Mengurus perizinan</li>
+                            </ul>
+                        </div>
+                         <div id="step-2-content" class="step-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Langkah 2: Pengenalan Pola - Mengelompokkan Tugas</h3>
+                            <p class="text-slate-600">Tugas-tugas kecil tadi memiliki pola yang mirip dan bisa dikelompokkan menjadi seksi-seksi:</p>
+                            <ul class="list-disc list-inside text-slate-600 mt-3 space-y-1">
+                                <li><strong>Pola Publikasi:</strong> Membuat poster, promosi di medsos.</li>
+                                <li><strong>Pola Acara:</strong> Mencari pengisi acara, menyusun jadwal.</li>
+                                <li><strong>Pola Keuangan:</strong> Mencari sponsor, menjual tiket.</li>
+                            </ul>
+                        </div>
+                         <div id="step-3-content" class="step-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Langkah 3: Abstraksi - Fokus pada Tujuan Utama</h3>
+                            <p class="text-slate-600">Setiap seksi fokus pada tujuan utamanya, mengabaikan detail yang belum perlu:</p>
+                             <ul class="list-disc list-inside text-slate-600 mt-3 space-y-1">
+                                <li><strong>Seksi Publikasi:</strong> Tujuannya adalah "memastikan informasi tersebar luas". Detail warna poster belum penting.</li>
+                                <li><strong>Seksi Acara:</strong> Tujuannya adalah "membuat susunan acara yang menarik".</li>
+                            </ul>
+                        </div>
+                         <div id="step-4-content" class="step-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-3">Langkah 4: Algoritma - Rencana Langkah-demi-Langkah</h3>
+                            <p class="text-slate-600">Setiap seksi membuat rencana kerja (algoritma) yang jelas. Contoh untuk <strong>Seksi Acara</strong>:</p>
+                            <ol class="list-decimal list-inside text-slate-600 mt-3 space-y-1">
+                                <li>Buka pendaftaran untuk pengisi acara internal.</li>
+                                <li>Hubungi bintang tamu eksternal.</li>
+                                <li>Lakukan audisi dan finalisasi penampil.</li>
+                                <li>Susun jadwal tampil (rundown).</li>
+                                <li>Adakan gladi bersih H-1.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 py-8 border-t border-slate-200">
+            <p class="text-sm text-slate-500">Aplikasi Interaktif ini mengubah materi statis menjadi pengalaman belajar yang dinamis.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const pillarSelector = document.getElementById('pillar-selector');
+            const pillarCards = pillarSelector.querySelectorAll('.pillar-card');
+            const pillarPanes = document.getElementById('pillar-content-area').querySelectorAll('.content-pane');
+
+            function activatePillar(pillarId) {
+                pillarCards.forEach(card => {
+                    card.classList.toggle('active', card.dataset.pillar === pillarId);
+                });
+                pillarPanes.forEach(pane => {
+                    pane.classList.toggle('active', pane.id === `${pillarId}-content`);
+                });
+            }
+
+            pillarSelector.addEventListener('click', (e) => {
+                const card = e.target.closest('.pillar-card');
+                if (card) {
+                    activatePillar(card.dataset.pillar);
+                }
+            });
+
+            const stepSelector = document.getElementById('step-selector');
+            const steps = stepSelector.querySelectorAll('.step');
+            const stepPanes = document.querySelectorAll('.step-content');
+
+            function activateStep(stepId) {
+                steps.forEach(step => {
+                    step.classList.toggle('active', step.dataset.step === stepId);
+                });
+                stepPanes.forEach(pane => {
+                    pane.classList.toggle('active', pane.id === `step-${stepId}-content`);
+                });
+            }
+            
+            stepSelector.addEventListener('click', (e) => {
+                const step = e.target.closest('.step');
+                if (step) {
+                    activateStep(step.dataset.step);
+                }
+            });
+
+            activatePillar('dekomposisi');
+            activateStep('1');
+        });
+    </script>
+
+</body>
+</html>
